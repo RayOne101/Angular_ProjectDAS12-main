@@ -1,0 +1,21 @@
+<h1>List des Conferences </h1>
+<h1>Signal value: {{x()}}</h1>
+
+<input type="text" [(ngModel)]="searchItem" placeholder="Search by conference">
+<div class="container-fluid d-flex flex-wrap justify-content-center">
+    @for (conf of filter(); track conf.id) {
+        @if(conf.nbPlaces > 0) {
+            <app-card [conf]="conf"(likerFromCard)="addLike($event)"(addToFavoritesFromCard)="addToFavorites($event)"></app-card>
+        }
+    }@empty {
+        <h2>Pas de conferences  </h2>
+    }
+</div>
+<div>
+    <h2>Conferences favorites</h2>
+    <ul>
+        @for(conf of favList(); track conf.id) {
+            <li>{{conf.titre}}</li>
+        }
+    </ul>
+</div>
